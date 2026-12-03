@@ -265,6 +265,12 @@ Data flow: saved survey passage → homeowner draft → approved revision → si
 
 A completed or planned event in the home's service history.
 
+KAN-6 / HT-363 implementation mapping (feature verification, 3 December 2026): item-scoped service visits reuse `home_items.record.history`; no dedicated maintenance-event table or migration is introduced. Existing legacy history entries are preserved. New append-only revisions carry `eventId`, `visitId`, `previousEventId`, explicit proposed/confirmed/completed/cancelled state, source kind and source, optional confirmed `home_item_evidence` reference, and server-assigned recording time/user. These JSON references are application mappings, not SQL foreign keys. Item version and retry keys protect against stale changes and duplicate submissions.
+
+A confirmed visit records a scheduled date and confirmation; completed work records an actual date and outcome. A quote cannot establish completion. Owner declarations and linked evidence identify provenance, not independent verification or supplier confirmation. Unknown dates do not imply overdue work. Completed/cancelled visits are closed; later work is a new visit.
+
+Only a completed service with an explicitly supplied, sourced later next date can create/update the physical item's `property_tasks` service-due reminder. The task uses `source_model = HomeItem`, `source_id = item ID` and an item-specific `generation_key`; status changes retain `property_task_status_events`. A completed service without a next date can close its existing open reminder without inventing a generic annual interval. This is operational owner-authorised service history, not a partner-reporting event source or evidence of maintenance outcomes from pilot task engagement. Repeat-contact drafts do not confirm a booking, send a message or make a payment. Track release status in [KAN-6](https://jasonryanhello.atlassian.net/browse/KAN-6), [backend PR #25](https://github.com/jasonlryan/HomeTruth-be/pull/25) and [frontend PR #32](https://github.com/jasonlryan/HomeTruth-fe/pull/32).
+
 Key attributes:
 - `id`
 - `property_id`
