@@ -21,7 +21,9 @@ In ticket acceptance and code review, rehearse the same request with suitable ev
 
 ### Architecture for adding a HomeTruth workflow
 
-This is the product-wide design direction. The appliance resolver implements the first example. KAN-49 applies it across entry points and tests it against a second domain, service quotes. Adoption elsewhere is incremental.
+**Outcome-driven orchestration (ODO)** is the HomeTruth design standard for new or materially changed workflows where the product can carry context, resolve evidence or prepare an action for the user. KAN-49 delivered the first two examples on main: cited appliance answers from Ask and the item page, and reviewed service quote drafts from Control Centre and item history. Quote delivery is simulated. Adoption elsewhere is incremental.
+
+Specify ODO in the owning Jira ticket before changing the UI. Describe the user's outcome in their words, the context each entry point already has, the ontology entities and storage that supply the evidence, and the service responsible for returning the result. Identify exactly when progress requires a missing fact or approval. In review, demonstrate the journey from each supported entry point and identify any step where the user still has to find a record, repeat context or reconcile state.
 
 | Owner | Responsibility |
 | --- | --- |
