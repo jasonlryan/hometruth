@@ -168,3 +168,8 @@ Jason also runs **Brilliant Noise** (AI strategy consultancy) — HomeTruth is s
 - `investor/HTDeckNov25.pdf` — most recent pitch deck
 - `docs/product/legacy-bot/` — 8 docs rescued from deleted `home_truth_bot` folder (PRD, wireframes, user journeys, specs)
 - `docs/personas/` — 20 persona files rescued from deleted `home_truth_bot` folder (JSON/CSV data for 7 user segments + lean canvas + proposition)
+
+
+### 3 December 2026 — KAN-19 reporting review correction
+
+Independent reporting audit corrected the technical review pack: campaign-specific eligible denominators; nonconditional admin ratios; zero/all-cell disclosure; generator runs versus actual task views; and policy versus verified allowlist state. Backend repair PR 26 (HomeTruth-be, a9aced1) fixes optional ratings becoming zero and future events entering admin report windows. It remains unmerged; scoped local tests and actual PilotEvent MySQL checks do not grant product/privacy approval or replace KAN-17 environment rehearsal. KAN-19 remains In Review.
