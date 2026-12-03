@@ -39,6 +39,14 @@ For example, an appliance question may resolve a verified manual and return a ci
 
 Verify each adopted workflow from its normal entry points with evidence present, missing, stale and inaccessible. Exercise ambiguity and resumption. For actions, also verify retry behaviour and reapproval after material changes. Record the implementation and rehearsal status in the owning Jira ticket.
 
+### Survey acceptance example
+
+“What did my survey flag?” starts with authorised property records and ends with a supported finding, its source, or a precise explanation of what is missing. Offer the source for inspection. If a file is needed, request it in context and resume the same question after processing. “Upload my survey” ends when the document has been accepted for the intended property and the homeowner receives confirmation. “Show me the survey” ends when the relevant document opens. All three use the same records but have different completion tests.
+
+Before accepting a handoff, ask what information or permission the next screen supplies. Opening an evidence viewer is appropriate when the person wants to inspect evidence. Sending a homeowner there to identify a document HomeTruth can already resolve adds work. For multi-home accounts, resolve the intended property and check access before retrieving private evidence. Reopen the conversation and repeat after an account or permission change.
+
+See the [3 December code and Jira review](odo-review-2026-12-03.md) for ownership and remaining verification.
+
 ## Current Environment
 
 As confirmed on 19 November 2026, HomeTruth runs locally only. No hosted staging
@@ -54,7 +62,8 @@ or GitHub merges and optimised builds as deployments.
 | --- | --- |
 | HomeTruth_BE-staging | Backend implementation |
 | HT_Frontend-staging | Frontend implementation |
-| HomeTruth-tickets | Ticket objectives, scope, acceptance criteria, verification and decision log |
+| [HomeTruth Jira](https://jasonryanhello.atlassian.net/jira/software/projects/KAN/boards/2) | Authoritative work items, acceptance criteria, verification and delivery status |
+| HomeTruth-tickets | Historical HT ticket sources and supporting references |
 | hometruth DOCS | Product, strategy, technical and operating documentation |
 
 Treat the ticket and linked product document as the contract for a workstream. Read the surrounding completed tickets and relevant implementation before changing code. Do not replace current product boundaries with assumptions from legacy product material.
