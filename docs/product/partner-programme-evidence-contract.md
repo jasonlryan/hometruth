@@ -58,3 +58,10 @@ Definitions include sources, units, denominator, contract version and instrument
 Queries fail closed if a member, consent or event result exceeds 100,000 rows. This bounds in-process aggregation and requires capacity review before a larger rollout. This implementation needs no schema migration.
 
 Local evidence is recorded in HT-331: contract checks, real MySQL fixture smokes, existing access/acquisition/lifecycle/reporting checks, frontend tests, production build and isolated browser/mobile validation. Target-environment deployment and end-to-end rehearsal remain outstanding.
+
+
+## Maintenance reminder walkthrough
+
+[KAN-12 / HT-331](https://jasonryanhello.atlassian.net/browse/KAN-12) applies this contract to a synthetic partner deciding whether to discuss a cohort-wide maintenance reminder. The evidence path runs from a scoped programme access assignment, through campaign, cohort, member and consent records, to authorised pilot events and the protected campaign partition. The event records supply engagement measures. A property task and its completion history describe a different subject from an eligible participant.
+
+For example, ten eligible participants and five distinct participants with one or more qualifying task interactions produce five and 50 percent. Completing, dismissing and marking a task irrelevant all qualify. The measure alone cannot identify outstanding maintenance, completed repairs or which homes to contact. A future maintenance-specific measure needs an eligible population definition, task type, lifecycle evidence, a permitted event-to-membership link and purpose review before being displayed.

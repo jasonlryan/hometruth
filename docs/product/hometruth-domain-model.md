@@ -246,6 +246,21 @@ Examples:
 - planning permission reference
 - number of bedrooms
 
+### Quote Request
+
+[KAN-5 / HT-362](https://jasonryanhello.atlassian.net/browse/KAN-5) introduces a homeowner request for inspection or proposed work, initially for one recipient. A survey finding is an observation. The homeowner reviews the words to send and the recipient before dispatch. A contractor reply records an offer and leaves the task and payment state independent.
+
+| Entity or relationship | Data it owns |
+|---|---|
+| Property and originating Task / reminder | Which home and follow-up the request belongs to. Check the current property relationship and source-document access on read, edit and dispatch. |
+| Evidence source | Source document, page, excerpt and stable locator or content digest for the passage selected by the homeowner. |
+| Quote request revision | Author, request identity, scope, homeowner-selected recipient/contact snapshot, exact evidence selected for disclosure and revision identity. A recipient contact confers no property access. |
+| Approval | Approving homeowner, time and exact revision approved. Changing scope, recipient or excerpt invalidates the approval for dispatch. |
+| Delivery attempt | Approved revision, recipient, stable delivery identity, time and outcome. Retrying a logical delivery must not produce two sends. An uncertain outcome requires reconciliation. |
+| Contractor reply | Delivery or request and recipient it answers, recorded time, quoted amount, currency, VAT basis and validity where supplied. A quote document, when present, remains evidence with its own provenance. |
+
+Data flow: saved survey passage → homeowner draft → approved revision → simulated delivery → recorded reply. The first implementation uses a synthetic contractor. Marketplace discovery, live delivery, bookings and payments have separate requirements.
+
 ### Maintenance Event
 
 A completed or planned event in the home's service history.
