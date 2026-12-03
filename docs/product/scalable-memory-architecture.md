@@ -1,0 +1,74 @@
+# HomeTruth scalable memory architecture
+
+**Decision:** Approved target architecture; phased implementation required  
+**Date:** 3 December 2026  
+**Scope:** Internal homeowner experience and ODO orchestration
+
+## Decision and implementation status
+
+HomeTruth remembers through authoritative domain records and permissioned evidence. Each agent receives a fresh, minimal projection for its task. Neither a conversation transcript, provider session nor vector search result is the source of truth. Durable memory serves the person, the property, or a particular person's relationship with a property; it does not belong to an agent.
+
+This document extends the [domain model](hometruth-domain-model.md) and [agent SDK specification](agent-sdk-integration.md). It is a target contract, not evidence that new tables, access policies, background jobs or ODO persistence already exist. Existing backend models include users, properties and property-person relationships, documents, property facts and evidence sources, home items and their evidence/answers, tasks and appliance runs. Qdrant document indexing exists. Their presence does not prove the lifecycle and general orchestration guarantees below. The appliance run adapter is a starting point, not a general memory platform. The existing single `property_facts.evidence_source_id` cannot represent reconciled facts with several sources without an explicit association.
+
+The first implementation workstream is **KAN-51**: close the identified current-source authorisation gap in selected-home fact/task context built by `unifiedRetrievalService`. That focused work is one step toward this target, not delivery of the whole architecture.
+
+Before implementation, map every concept to models and migrations on the backend target branch and the Admin ontology. Record present, missing and proposed mappings in the ticket. Existing domain records should be extended only where their semantics fit. No migration follows from this document alone.
+
+## Subjects, access and lifecycle
+
+| Memory subject | Examples | Lifecycle and access |
+| --- | --- | --- |
+| Person | Communication preferences, personally expressed needs | Follows the person; does not become visible to other occupants or transfer with a property. |
+| Property | Roof repair history, appliance identity, verified building facts | Remains attached to the home, with provenance; visibility depends on current permissions and disclosure rules. Property scope does not mean public or automatically transferable. |
+| Person at property | Responsibilities, an occupant's observation, a homeowner's unfinished intention | Anchored to the particular relationship and effective dates. Ending a relationship does not copy private material to the next occupant or delete independent property history. |
+
+Subject answers **what or whom is this about**. Access answers **who may read or change it, for which purpose, now**. Store subject identity separately from the creating actor, controlling owner, current grants and disclosure policy. A document may evidence a property fact while remaining private to its uploader. An observation by a person about their home does not automatically become a confirmed property fact.
+
+At a move, close or change the relevant person-property relationship using effective dates. Re-evaluate reads, pending runs, evidence links and grants immediately. Personal preferences follow their subject; historical property records retain their subject; relationship-specific material stays bounded to its original relationship. Any transfer or disclosure requires a deliberate policy and appropriate consent. Do not retag the old home's memory as belonging to the new home.
+
+## Authoritative records and typed associations
+
+Use relational records for identity, ownership, dates, status and domain actions. Preserve typed associations between a claim or outcome and each supporting or contradicting source, with source revision, passage locator, provenance, capture time, observed time, confidence and verification state. Distinguish a reported observation, extraction, inference, reviewed fact and completed action. Confidence is not permission or verification.
+
+Proposed concepts include a durable **Issue** for a condition being investigated or resolved and an Issue-to-evidence association. An Issue has a stable ID, subject, description, accountable actor, observed dates, lifecycle and resolution evidence. It can connect observations, documents, facts, tasks and outcomes without turning all of them into chat text. These are ontology proposals until mapped and approved; do not silently label a task, answer or fact as an implemented Issue. Avoid a universal untyped memory blob or a second copy of existing domain truth. A future graph is a projection of those records and typed relationships.
+
+The same source may support several records, and a record may have several sources. Record both support and contradiction. Do not infer causation from proximity: a street leak and a damp roof may be separate issues. Store an explicit proposed causal association, its evidence and review state when investigation warrants one.
+
+## Accountable writes
+
+A domain service owns every durable write. ODO and specialists propose typed changes; they cannot persist arbitrary model text as accepted truth. Validate schema, actor permission, subject, evidence references and current record version at commit time. Apply the domain's review or confirmation rule; preserve existing user authorisation for already authorised routine actions. A proposal remains visibly unconfirmed until its required approval is satisfied.
+
+Record initiating actor, executing service/agent revision, root run and logical step, purpose, previous version, evidence and outcome. Use a server-enforced idempotency key bound to actor, subject, operation and an input fingerprint. Repeated identical delivery returns the original result; changed input under the same key conflicts. Enforce uniqueness and atomic domain transitions; a model retry must not create another task, Issue, fact or document import.
+
+Correct by creating a revision or explicit supersession with reason and provenance, and invalidating dependent projections. Preserve the ability to explain the prior decision without retaining data that a deletion policy requires removing. A source correction can invalidate an inferred answer without rewriting the historical observation. Distinguish expiry of a temporary proposal, stale knowledge requiring revalidation, closure of an Issue and deletion of a record. Assign retention by record type and purpose, including audit minimisation; do not apply the SDK's proposed 30-day run-review lifetime to all domain memory.
+
+## Retrieval and evidence safety
+
+Resolve the authenticated principal, intended subject, current relationships and permitted operation before retrieval. Read structured records first where possible, then retrieve only relevant evidence. Qdrant is a replaceable candidate index. Payload filters narrow the search; they never authorise a passage. Before a candidate, snippet, title, citation, answer cache or download link is returned, resolve its authoritative record and recheck current source and subject permissions, source revision, deletion status and grant/purpose constraints. Recheck before a derived write and after long-running tool work. Fail closed when those checks cannot complete.
+
+Revocation, source deletion and relationship loss must stop the next HomeTruth read even while index cleanup is pending. Do not render stale vector payload text before this gate. Invalidate dependent results or mark them unavailable; retain only permissible provenance. A fact with an independent, still-valid source may remain usable, but private quotations and citations must not leak through it. Reconcile conflicting sources and expose uncertainty rather than silently choosing the nearest embedding. Provider IDs and shared collections confer no access. Already exported content cannot be recalled; disclosure policy must say so.
+
+Partner reporting stays aggregate-only by default. Individual property, profile, document or behavioural access remains a separate explicit-consent path governed by the [partner scope](b2b2c-partner-programme-scope.md) and [external-agent plan](personal-agent-opda-delivery-plan.md).
+
+## ODO orchestration state
+
+ODO owns progress toward the homeowner's authorised outcome. Keep durable run state separate from domain knowledge: initiating principal, scoped subject IDs, requested outcome, authorised operations, pinned policy/agent revisions, step and parent-child correlation, budgets, deadlines, status, typed results, approvals and recoverable checkpoint references. Proposed states include queued, running, awaiting decision, retryable failure, completed, cancelled and expired; define allowed transitions per operation before coding. A completed run does not itself establish a confirmed domain fact.
+
+Resume from committed steps with idempotent effects and optimistic concurrency or conditional transitions. Rebuild context and revalidate permissions and source versions at each resume. Do not replay a provider transcript as authority or resume under the worker's broader identity. Cancellation, expiry or permission loss suppress late completion. Temporary search candidates and tool payloads expire under a declared run policy; confirmed domain outcomes follow their own lifecycle. Log correlation, decision and usage metadata without copying sensitive source bodies into unrestricted logs. Synchronous appliance execution can precede durable queues; adding workers or schedules requires an explicit implementation decision.
+
+## Derived index lifecycle
+
+Use a durable outbox or equivalent recoverable change record tied to the domain transaction for create, update, supersede, revoke and delete events. Index jobs reference authoritative IDs and immutable revisions; deterministic point IDs and revision checks prevent retries or late jobs from resurrecting stale content. Keep subject, source and revision metadata, index schema/chunker/embedding version, status, attempt count and last error. Measure queue age and failures and repair drift by reconciling records with projections.
+
+Rebuild into a versioned collection, verify completeness, boundary fixtures and citations, then switch routing with rollback to a compatible generation. Keep authoritative read gates active throughout. Tombstones and revision checks prevent reindexing deleted sources; retention policy determines eventual tombstone removal. Re-embedding changes retrieval representation, not factual or review status. Deletion must cover chunks, caches and derived snippets, with evidence of retry and reconciliation. The read gate provides immediate denial; eventual cleanup supplies physical removal. Do not claim guaranteed deletion propagation until the real dependency path has been verified.
+
+## Delivery phases and acceptance gates
+
+1. **Contract and fixtures, before migrations.** Map ontology entities and physical records; classify implemented versus proposed associations, run state and index lifecycle. Define exact schemas, permissions, retention, conflict and transition rules. Build synthetic roof and street-leak fixtures with observations, dated sources, permission ownership, contradictions and proposed Issue links. Rehearse both existing-evidence and initially-missing-evidence journeys. Record results and missing mappings in the ticket before proposing schema changes.
+2. **Authoritative persistence.** Introduce only reviewed gaps such as Issue/evidence or multi-source associations, with migration, backfill and rollback plans. Verify idempotent concurrent writes, conflicting-key rejection, revision conflicts, correction/supersession, expiry and retained provenance. A retry must produce one durable outcome. Review proposed versus confirmed material separately.
+3. **Permissioned retrieval and index lifecycle.** Verify home/person isolation, document permission loss with property permission retained, move/relationship termination, revocation during a run, deleted or corrected sources, stale vectors, stale caches and out-of-order indexing. Exercise the real configured Qdrant path as well as focused tests. Rebuild and recovery must not resurrect revoked content. Missing dependencies are recorded as verification gaps.
+4. **ODO continuity and user experience.** Verify interrupted and concurrent run recovery, duplicate delivery, lost permissions on resume, cancelled/expired runs, budgets and late results. Complete the roof and street-leak journeys using the same records across agent, UI and demo data. Show source-backed conclusions, honest unknowns and actionable next steps; ask only for a genuine ambiguity or required decision. Review evidence before enabling broader orchestration.
+
+The roof fixture must distinguish an occupant's report from confirmed roof damage, link inspection and repair evidence, preserve a correction or contradictory inspection, and resolve only against suitable completion evidence. The street-leak fixture must preserve the observed location and uncertain property relevance, record reporting/follow-up, and avoid inventing responsibility or causation. Cross-home sources must be denied. Moving the reporting person must neither transfer private evidence to the next occupant nor move the property history. Both fixtures must pass with evidence initially present and initially absent, including a safe unknown when a suitable source cannot be obtained.
+
+Each implementation ticket records exact base/head, tests, actual configured dependency results, remaining limitations and reviewed acceptance evidence under the [delivery playbook](agent-delivery-playbook.md). Documentation publication approves the architectural direction; it does not certify runtime behaviour or authorise migrations without that delivery work.

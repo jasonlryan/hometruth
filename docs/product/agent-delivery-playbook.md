@@ -176,3 +176,7 @@ For every ticket, keep the ticket accurate:
 - remaining limitations, target-environment gaps or external decisions
 
 Do not mark a ticket complete, a PR clear to merge, or a release ready beyond the available evidence.
+
+## Scalable memory architecture
+
+Use the approved [scalable memory architecture](scalable-memory-architecture.md) for person, property and person-at-property memory, authoritative records, permissioned evidence, ODO run state and derived index lifecycle. It distinguishes existing implementation from the target contract. Rehearse the roof and street-leak fixtures and map ontology gaps before migrations. KAN-51 is the first focused implementation workstream for current-source authorisation in selected-home fact/task context.
