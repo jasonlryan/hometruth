@@ -9,6 +9,16 @@
 
 This is the persistent handoff for agents working in the HomeTruth workspace. It records the delivery flow already established here so that a new session can continue without recreating process, branch or review decisions.
 
+## HomeTruth does the work behind a homeowner’s question
+
+Treat the homeowner’s requested outcome as the unit of work. Carry the original question and authorised home or item through each step until HomeTruth can answer or explain which fact is missing. Use the ontology to identify the relevant records, then have the backend choose the tools, check permissions, retrieve evidence and verify its relevance. The interface presents the result, its source and any decision the homeowner genuinely needs to make.
+
+For example, when someone asks how to use a setting on their washing machine, resolve the appliance, check its saved evidence, and find and read a suitable official manual if necessary. Give the instruction in the same conversation with a passage and source. A request for the manual itself should return the manual. The homeowner should never need to check Vault, choose a search provider, download a file or repeat the question to get an answer. If two machines match, ask which one and then continue automatically. If the source cannot be verified, explain precisely what could not be established.
+
+Keep routine read-only retrieval separate from decisions such as keeping a document, sharing a private record or authorising a paid action. Reuse a valid scoped approval and ask once when a new decision is required. Permanent saving is optional for a read-only answer.
+
+In ticket acceptance and code review, rehearse the same request with suitable evidence already held and with that evidence initially missing. Check that both reach the requested outcome, the source supports the answer, and each user interaction resolves a genuine ambiguity or decision. Record any manual steps still required.
+
 ## Current Environment
 
 As confirmed on 19 November 2026, HomeTruth runs locally only. No hosted staging
