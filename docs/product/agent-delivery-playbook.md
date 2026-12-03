@@ -19,6 +19,24 @@ Keep routine read-only retrieval separate from decisions such as keeping a docum
 
 In ticket acceptance and code review, rehearse the same request with suitable evidence already held and with that evidence initially missing. Check that both reach the requested outcome, the source supports the answer, and each user interaction resolves a genuine ambiguity or decision. Record any manual steps still required.
 
+### Architecture for adding a HomeTruth workflow
+
+This is the product-wide design direction. The appliance resolver implements the first example. KAN-49 applies it across entry points and tests it against a second domain, service quotes. Adoption elsewhere is incremental.
+
+| Owner | Responsibility |
+| --- | --- |
+| Entry point (Ask, an item, Control Centre or another authorised surface) | Carry the original request and known record identifiers. Render the response and resume the request after clarification. Treat client-provided context as a hint. |
+| HomeTruth backend | Authenticate the caller, resolve their permitted scope, and route the intended operation to its domain service. A durable handoff identifies the operation explicitly so it can survive wording changes. |
+| Domain service | Select and verify evidence, invoke tools, enforce domain rules, and return an answer with sources, a draft, a specific clarification, an approval request or an explanation of missing evidence. Recheck relevant access and source revisions before returning private evidence or committing an action. |
+| Specialist runtime | Run a bounded specialist task through the existing dispatcher and SDK when needed. The calling service checks the result and applies HomeTruth's spend, access and persistence rules. Ordinary record lookups and updates can run directly. |
+| Domain records | Own durable facts, provenance, approvals and revisions. Use stable identifiers for retries that can cause side effects. Scope approval to the recipient, evidence and revision where these affect the action. |
+
+For each new workflow, start with an ontology and storage map. Trace the request through the authorised records and sources to its outcome, flag missing relationships and decide whether a compatible migration is needed. Specify what can happen automatically, what requires clarification and what requires approval. Reuse the same domain operation across entry points. Extract shared code when multiple implementations demonstrate the same responsibility.
+
+For example, an appliance question may resolve a verified manual and return a citation without saving the PDF. A boiler reminder may resolve a service visit and prepare a quote draft. A previous provider name establishes neither a verified contact nor a homeowner preference. The quote service owns approval and dispatch. Partner and admin workflows must resolve their own authorised scope; a programme analyst's aggregate access confers no access to the underlying homeowner documents.
+
+Verify each adopted workflow from its normal entry points with evidence present, missing, stale and inaccessible. Exercise ambiguity and resumption. For actions, also verify retry behaviour and reapproval after material changes. Record the implementation and rehearsal status in the owning Jira ticket.
+
 ## Current Environment
 
 As confirmed on 19 November 2026, HomeTruth runs locally only. No hosted staging
