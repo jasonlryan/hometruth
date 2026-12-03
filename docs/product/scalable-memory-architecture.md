@@ -2,13 +2,13 @@
 
 **Decision:** Approved target architecture; phased implementation required  
 **Date:** 3 December 2026  
-**Scope:** Internal homeowner experience and ODO orchestration
+**Scope:** Internal homeowner experience and outcome-driven orchestration (ODO)
 
 ## Decision and implementation status
 
 HomeTruth remembers through authoritative domain records and permissioned evidence. Each agent receives a fresh, minimal projection for its task. Neither a conversation transcript, provider session nor vector search result is the source of truth. Durable memory serves the person, the property, or a particular person's relationship with a property; it does not belong to an agent.
 
-This document extends the [domain model](hometruth-domain-model.md) and [agent SDK specification](agent-sdk-integration.md). It is a target contract, not evidence that new tables, access policies, background jobs or ODO persistence already exist. Existing backend models include users, properties and property-person relationships, documents, property facts and evidence sources, home items and their evidence/answers, tasks and appliance runs. Qdrant document indexing exists. Their presence does not prove the lifecycle and general orchestration guarantees below. The appliance run adapter is a starting point, not a general memory platform. The existing single `property_facts.evidence_source_id` cannot represent reconciled facts with several sources without an explicit association.
+This document extends the [domain model](hometruth-domain-model.md) and [implemented V1 property-aware retrieval architecture](property-aware-retrieval-architecture.md). KAN-50 supplies the evidence-chain mapping and synthetic demonstration proof; this decision generalises that work into a scalable memory contract. V1 retrieval is implemented, while the new lifecycle and orchestration guarantees in this document are targets. The agent SDK specification currently exists only in the source workspace and is not a published main-branch contract. It is a target contract, not evidence that new tables, access policies, background jobs or ODO persistence already exist. Existing backend models include users, properties and property-person relationships, documents, property facts and evidence sources, home items and their evidence/answers, tasks and appliance runs. Qdrant document indexing exists. Their presence does not prove the lifecycle and general orchestration guarantees below. The appliance run adapter is a starting point, not a general memory platform. The existing single `property_facts.evidence_source_id` cannot represent reconciled facts with several sources without an explicit association.
 
 The first implementation workstream is **KAN-51**: close the identified current-source authorisation gap in selected-home fact/task context built by `unifiedRetrievalService`. That focused work is one step toward this target, not delivery of the whole architecture.
 
@@ -48,7 +48,7 @@ Resolve the authenticated principal, intended subject, current relationships and
 
 Revocation, source deletion and relationship loss must stop the next HomeTruth read even while index cleanup is pending. Do not render stale vector payload text before this gate. Invalidate dependent results or mark them unavailable; retain only permissible provenance. A fact with an independent, still-valid source may remain usable, but private quotations and citations must not leak through it. Reconcile conflicting sources and expose uncertainty rather than silently choosing the nearest embedding. Provider IDs and shared collections confer no access. Already exported content cannot be recalled; disclosure policy must say so.
 
-Partner reporting stays aggregate-only by default. Individual property, profile, document or behavioural access remains a separate explicit-consent path governed by the [partner scope](b2b2c-partner-programme-scope.md) and [external-agent plan](personal-agent-opda-delivery-plan.md).
+Partner reporting stays aggregate-only by default. Individual property, profile, document or behavioural access remains a separate explicit-consent path governed by the [partner scope](b2b2c-partner-programme-scope.md) and the separately proposed external-agent owner-grant plan (not yet published on documentation main).
 
 ## ODO orchestration state
 
