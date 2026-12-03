@@ -30,3 +30,11 @@ Numbers in this table are HomeTruth KAN keys. The rows account for every issue r
 | 2, 14, 15, 20, 22, 44, 46, 47 | Jira onboarding, CI, support, corpus loading, mailbox validation, admin reference material and team coordination. Each has an operator or organisational deliverable. |
 
 The configured saved-manual and direct survey-upload demonstrations establish only those outcomes. The cross-document survey answer, sustained context across private chat history, fresh paid lookup, external delivery and human usability acceptance require their own evidence.
+
+## Repairs verified after the review
+
+- [KAN-42 backend PR 32](https://github.com/jasonlryan/HomeTruth-be/pull/32) repairs recovery from a stale registered public manual. HomeTruth tries fresh official resolution and the existing bounded specialist path when permitted. Model conflicts and revoked access remain hard stops. The live missing-manual branch still needs a configured provider rehearsal.
+- [KAN-36 frontend PR 39](https://github.com/jasonlryan/HomeTruth-fe/pull/39) and [backend PR 33](https://github.com/jasonlryan/HomeTruth-be/pull/33) preserve the explicit property on upload, commit the owned document and property link together, and distinguish stored files from complete, partial or unavailable search indexing. Search results are checked against current SQL ownership and relevant property access. Both changes reuse the existing schema.
+- A Chrome rehearsal with Maya and an isolated MySQL database verified that a survey uploaded from her property profile belonged to property 1001 after reload. Direct Vault upload remained global. With indexing offline, the file remained available and the screen correctly reported that search was unavailable. The final candidates passed 151 frontend and 106 backend tests. This rehearsal did not exercise live embeddings or generate a survey answer.
+
+Next acceptance is “What did my survey flag?” against an authorised, property-linked survey, followed by the missing-survey branch. KAN-30 owns resumption and KAN-36 owns evidence resolution. This requires fresh evidence even after the upload repair.
