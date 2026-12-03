@@ -24,10 +24,10 @@ or GitHub merges and optimised builds as deployments.
 | --- | --- |
 | HomeTruth_BE-staging | Backend implementation |
 | HT_Frontend-staging | Frontend implementation |
-| HomeTruth-tickets | Ticket objectives, scope, acceptance criteria, verification and decision log |
+| [HomeTruth Jira, project KAN](https://jasonryanhello.atlassian.net/jira/software/projects/KAN/boards/2) | Master for ticket scope, priorities, acceptance criteria, ownership, progress and sign-off |
 | hometruth DOCS | Product, strategy, technical and operating documentation |
 
-Treat the ticket and linked product document as the contract for a workstream. Read the surrounding completed tickets and relevant implementation before changing code. Do not replace current product boundaries with assumptions from legacy product material.
+Start each workstream from its KAN issue. Record decisions, PR links, verification and sign-off there. Historical HT identifiers provide traceability. The former Git ticket ledger is an archive. Use the ontology, domain documents and code to verify implementation details. Read the surrounding completed tickets and relevant implementation before changing code. Do not replace current product boundaries with assumptions from legacy product material.
 
 ## HT-328 Handoff
 
@@ -46,7 +46,7 @@ For HT-328:
 2. Start the next uncompleted functional workstream on a ticket-named feature branch and use the complete PR review/fix loop.
 3. Preserve homeowner-first value, aggregate-only default partner reporting and explicit consent for any individual sharing.
 4. Do not build insurer-only architecture or defer mortgage-provider, home-developer and other B2B compatibility to a later rewrite.
-5. Documentation/ticket-only changes go directly to main; every backend or frontend change uses the feature-branch PR loop.
+5. Update ticket-only changes directly in Jira and documentation on docs main; every backend or frontend change uses the feature-branch PR loop.
 
 HT-329 is the first planned code workstream.
 
@@ -56,7 +56,7 @@ There are two distinct paths.
 
 ### Documentation And Tickets
 
-- Documentation-only and ticket-only changes are committed and pushed directly to the relevant repository main branch.
+- Update ticket changes directly in Jira. Commit documentation-only changes to the relevant documentation repository main branch.
 - Do not create a PR solely for docs or ticket changes.
 - Stage only intended files, run git diff --check, commit with the relevant HT number, push, and verify a clean status.
 - Record decisions, verification, blockers and changed acceptance criteria in the ticket.
