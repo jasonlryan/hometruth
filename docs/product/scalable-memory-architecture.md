@@ -26,6 +26,21 @@ Subject answers **what or whom is this about**. Access answers **who may read or
 
 At a move, close or change the relevant person-property relationship using effective dates. Re-evaluate reads, pending runs, evidence links and grants immediately. Personal preferences follow their subject; historical property records retain their subject; relationship-specific material stays bounded to its original relationship. Any transfer or disclosure requires a deliberate policy and appropriate consent. Do not retag the old home's memory as belonging to the new home.
 
+### What applies now and what can be recalled later
+
+For each memory, distinguish its subject, its purpose, the period during which it can guide an action, and who may recall it later. “On the record” means a domain service deliberately retained an attributable statement or event, with its date and available evidence. This applies to personal and relationship history as well as property history. Recording a statement preserves who said it and what supports it. Verification, retention and permission to share are separate decisions.
+
+| Example | How HomeTruth uses it |
+| --- | --- |
+| Maya prefers concise answers and usually pays by card. | These are personal defaults. Tone shapes an answer. A payment-method preference can preselect a method while preparing a payment. Spending requires separate, current authority. General memory holds the preference, never card credentials. |
+| Maya chooses her business card specifically for her rental flat. | For Maya at that flat, the applicable explicit override takes precedence over her personal default. Another occupant has their own preferences. Ending Maya’s relationship ends the override’s use for future actions there. |
+| Maya approves a £120 boiler quote, the engineer reports a service, and a receipt later records payment. | Keep three linked records with their own subjects, dates and sources. Approval belongs to Maya at the home, the service concerns the boiler, and the payment belongs to Maya’s transaction history. A later preference change leaves the dated events intact. |
+| Maya is comparing Tuesday and Thursday for the visit. | Keep the options in temporary working context while scheduling. On booking, record the confirmed appointment and expire the comparison under the run policy. |
+
+Closing a relationship ends its operational defaults. Historical recall needs a deliberate retention basis and a current read permission for the particular record. For example, Maya may still have her own receipt after moving even if access to the old home’s shared survey has ended. The incoming owner can receive a deliberately disclosed service statement under the handover policy. Maya’s payment details and preferences stay private. Review historical access by record type before implementing handover.
+
+**Acceptance before a memory migration.** Give Maya two homes and a co-owner. Rehearse “How do I usually pay?”, an explicit payment-method override for one home, and a quote approval without payment. After Maya moves, “Book my usual engineer” must resolve the current home and applicable preference. “Who serviced my previous boiler?” may draw on her retained, currently readable evidence, and must explain when that evidence is unavailable. Check the incoming owner’s view separately. None of these scenarios requires implementing payment processing. The current user preference model covers communication tone and style. The payment, override and post-move examples above are target behaviour awaiting implementation and verification.
+
 ## Authoritative records and typed associations
 
 Use relational records for identity, ownership, dates, status and domain actions. Preserve typed associations between a claim or outcome and each supporting or contradicting source, with source revision, passage locator, provenance, capture time, observed time, confidence and verification state. Distinguish a reported observation, extraction, inference, reviewed fact and completed action. Confidence is not permission or verification.
