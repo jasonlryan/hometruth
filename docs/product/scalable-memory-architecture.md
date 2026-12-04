@@ -91,3 +91,19 @@ Rebuild into a versioned collection, verify completeness, boundary fixtures and 
 The roof fixture must distinguish an occupant's report from confirmed roof damage, link inspection and repair evidence, preserve a correction or contradictory inspection, and resolve only against suitable completion evidence. The street-leak fixture must preserve the observed location and uncertain property relevance, record reporting/follow-up, and avoid inventing responsibility or causation. Cross-home sources must be denied. Moving the reporting person must neither transfer private evidence to the next occupant nor move the property history. Both fixtures must pass with evidence initially present and initially absent, including a safe unknown when a suitable source cannot be obtained.
 
 Each implementation ticket records exact base/head, tests, actual configured dependency results, remaining limitations and reviewed acceptance evidence under the [delivery playbook](agent-delivery-playbook.md). Documentation publication approves the architectural direction; it does not certify runtime behaviour or authorise migrations without that delivery work.
+
+## Private questions, remembered plans and the home record
+
+Product decision, 4 December 2026. Asking a question creates a private conversation. Saving a personal preference, remembering a plan for a particular home, adding a property fact and disclosing it to an incoming owner are distinct actions. HomeTruth should carry out the action expressed in the homeowner’s words. An explicit instruction to save a particular statement supplies confirmation for that save; sharing it with a new audience has its own authority.
+
+| Garden example | Destination and lifecycle |
+| --- | --- |
+| “What plants should I buy?” | Answer privately. The question creates no property fact and confers no permission to share. |
+| “Remember I like low-maintenance plants.” | Person preference, available to that person across homes. |
+| “Remember my £3,000 border plan for this garden.” | Private Person–Property plan. End its active reminders at move-out. Any authorised historical recall remains with its original person and home. |
+| “Add the hedge we planted in March and its care instructions to the home record.” | Record the confirmed work with attribution. It is eligible for deliberate handover of that statement. |
+| “I spent £30,000 landscaping.” | Treat completed work, actual cost and invoice as independently controlled items. Cost starts private and requires an explicit choice to include it. Report the amount as owner-reported or supported by evidence as applicable. It supplies no estimate of increased market value. |
+
+The incoming owner sees the selected work and care details on an authorised handover. The outgoing owner’s chat, preferences, budget, payment details and private files stay outside it. Someone receiving an attributed statement may have no permission to inspect its source. If evidence becomes inaccessible, recheck what the viewer can verify. A deleted source must never grant broader access. Current co-owner access and future-owner disclosure require separate checks.
+
+Map Person, Property, dated Property Person relationship, Property Fact, Evidence Source and Property Document before schema changes. A field-level disclosure decision must identify the exact statement revision, authorising actor, recipient, purpose and effective state. Verify whether the ontology and database represent this decision; record missing mappings before implementation.
