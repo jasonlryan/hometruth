@@ -246,6 +246,22 @@ Examples:
 - planning permission reference
 - number of bedrooms
 
+### Home handover
+
+A person can record completed work while deciding separately which details a named incoming owner receives. The data model represents these decisions explicitly.
+
+| Entity or relationship | Data it owns |
+| --- | --- |
+| Private home plan | The person's saved intention and dated Property Person relationship. A planned budget belongs here. |
+| Attributed statement field revision | One version of completed work, care instructions, actual spend or a document reference, linked to a Property Fact. Identify the author and people to whom the statement is attributed. |
+| Handover authority and approval | Who can disclose which revision, to whom and for what purpose. Joint statements need each contributing owner's approval or applicable delegation. For evidence, establish the controller's authority to release the exact source version. |
+| Handover offer and acceptance receipt | Outgoing and incoming parties, property, purpose, offered revision references, acceptance and withdrawal. An accepted receipt can outlive the outgoing owner's membership. |
+| Record audience | Which contemporaneous household relationships may read a record. Each incoming recipient also needs a valid disclosure for previous household history. Evidence access is checked at read time. |
+
+For Maya's gutter repair, the dated work and water-test result can travel independently of the £360 payment and its private receipt. Each field has its own attribution, authority and visibility. Ordinary private questions remain in the person's conversation.
+
+[Approved memory and handover rules](scalable-memory-architecture.md#recording-and-handing-over-a-field) · [KAN-55 delivery and verification](https://jasonryanhello.atlassian.net/browse/KAN-55)
+
 ### Quote Request
 
 [KAN-5 / HT-362](https://jasonryanhello.atlassian.net/browse/KAN-5) introduces a homeowner request for inspection or proposed work, initially for one recipient. A survey finding is an observation. The homeowner reviews the words to send and the recipient before dispatch. A contractor reply records an offer and leaves the task and payment state independent.
