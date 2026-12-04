@@ -130,3 +130,18 @@ Product design, 4 December 2026. A handover grants a named incoming person acces
 5. Implement one access check for recipient reads before enabling the UI. Proof must cover garden and boiler examples using Maya, a co-owner with different evidence rights, an incoming owner and a wrong recipient. Exercise direct routes, generated answers, cached results, correction, withdrawal, owner departure, revocation and duplicate acceptance. Use synthetic records for all rehearsals.
 
 Existing mappings include users, properties, property_people, property_facts, evidence_sources, property_documents, userDocuments and chat_histories. Profile preferences cover limited personal settings. Existing consent_records describe processing and partner purposes. Missing mappings to specify in KAN-55 include a private saved plan tied to a dated relationship, independently selectable statement revisions, field-level onward authority/delegation, and a recipient-bound handover with acceptance and withdrawal. KAN-54's source_access markers control current evidence visibility; they cannot serve as transfer grants. No grant may be inferred by backfilling legacy conversations or ambiguous property facts.
+
+### Recording and handing over a field
+
+Product decision approved 4 December 2026. Recording a fact answers what happened at the home. A handover records who may see specified fields of that fact. A new owner starts with no access to the outgoing household's undisclosed history.
+
+| Field | Home record or private memory | Default in a named recipient's handover preview |
+| --- | --- | --- |
+| Gardening advice or an explicitly saved budget | Private conversation or private person–property plan | Excluded |
+| Confirmed hedge planting and care instructions | Attributed work and care fields on the home record | Preselect only eligible fields within the sender's authority. The sender can remove either. |
+| Actual expenditure | Optional attributed cost field linked to the work | Off. For joint expenditure collect both approvals or applicable delegation. |
+| Invoice | Separately controlled evidence linked to the work | Off. Check authority over the specific document revision separately. |
+
+Prepare the preview from eligible field revisions. Confirm the package once for the named recipient and purpose. A draft selection grants no access. If a field or its authority changes before acceptance, exclude it or obtain approval for its new revision. An unchanged, already authorised field needs no repeated approval. The accepted receipt records field and revision references so a handover does not create a second editable copy of the fact. Apply the same decision to record, Ask, search and document reads.
+
+KAN-55 data flow starts with Person and Property joined by the dated Property Person relationship. A private saved plan belongs to that relationship. Completed work uses Property Fact with attribution. Cost is independently addressable and evidence links resolve through Evidence Source and Property Document. The implementation needs durable mappings for private plans, immutable disclosed field revisions, onward authority and an accepted recipient grant. A source access marker alone carries no onward authority.
