@@ -2,7 +2,7 @@
 
 **Status:** Draft, operational owner assigned; blocked on legal/privacy review
 **Owner:** Jason Ryan, interim privacy operations owner
-**Last updated:** 2026-08-02
+**Last updated:** 2026-12-05
 **Related tickets:** HT-319, HT-321, HT-322
 
 ## Purpose
@@ -47,6 +47,20 @@ It is not launch-ready until reviewed by the privacy/legal owner.
 `partner_contact_servicing`
 
 - If withdrawn, partner/contact servicing communications should stop unless another lawful basis applies.
+
+## Partner withdrawal rehearsal for reviewer sign-off
+
+Jason Ryan owns the operational rehearsal. The external reviewer should record their name, decision, date and any conditions on KAN-16. Use a synthetic cohort for the rehearsal.
+
+1. Record the programme, campaign, UTC reporting month, report version and permitted reporting purpose. Keep case identifiers in the restricted case record. Use the partner reporting path to take the baseline.
+2. Verify the requester and the scope in accordance with the approved process. For rehearsal, record a synthetic withdrawal of one of the three scopes required for partner reporting: HomeTruth processing, aggregate analytics or partner reporting. Retain the earlier decision and the withdrawal timestamp for the audit.
+3. Recalculate the same historical month. The service checks current consent for the participant's membership and excludes their historical activity from the new calculation. Reapply the cohort and cell suppression rules. If consent changes during generation, retry the calculation using the new state.
+4. Record the report version, period, whether suppression changed and whether the check passed. Keep individual membership and event records inside the restricted verification process. The partner receives the permitted aggregate output. An Admin cohort report has different eligibility rules.
+5. Record any export that left HomeTruth and the agreed contractual follow-up. Recalculation does not recall a downloaded file. Record whether the partner needs a replacement or a deletion request, who owns that action and whether the partner confirmed it. If the previous file's location or disposition is unknown, log that uncertainty.
+
+**Decisions for the external reviewer.** Confirm the reporting purpose, disclosure wording, approved intake and identity checks, response targets, retention by record type, and handling of previously exported files. Jason owns escalation of uncertain identity, scope, missed targets and incomplete downstream confirmation. Keep live-pilot acceptance open until the decisions and rehearsal evidence are recorded.
+
+[Reporting behaviour and test evidence](kan19-reporting-privacy-review-pack.md) · [KAN-16](https://jasonryanhello.atlassian.net/browse/KAN-16)
 
 ## Process States
 
@@ -129,7 +143,7 @@ Qdrant:
 
 ## Launch Blockers
 
-- Legal/privacy owner not named.
+- External privacy/legal reviewer and sign-off outstanding. Jason Ryan owns interim operational escalation.
 - Delete versus anonymise policy not approved.
 - Identity verification route not approved.
 - Manual DB/admin steps not reviewed.
