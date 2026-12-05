@@ -277,6 +277,12 @@ For Maya's gutter repair, the dated work and water-test result can travel indepe
 
 Data flow: saved survey passage → homeowner draft → approved revision → simulated delivery → recorded reply. The first implementation uses a synthetic contractor. Marketplace discovery, live delivery, bookings and payments have separate requirements.
 
+### Property Concern and reviewed evidence
+
+A **Property Concern** identifies the question about a particular home that the owner wants to follow over time. A **reviewed evidence association** records why a particular version of a source bears on that concern. Both are proposed additions. The account presented in Ask is derived from currently readable evidence.
+
+[Owner account contract, physical mappings and API examples](property-concern-account.md)
+
 ### Maintenance Event
 
 A completed or planned event in the home's service history.
