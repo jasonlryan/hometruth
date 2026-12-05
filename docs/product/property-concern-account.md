@@ -1,6 +1,6 @@
 # What happened about a property concern?
 
-KAN-56 phase 1 design, 5 December 2026. Maya should be able to ask about the staining once and receive a dated, cited account. The existing records can support the original observation and follow-up through a proposal. To attribute a later invoice or inspection to that concern, HomeTruth needs to remember who reviewed the connection and the evidence for it.
+KAN-56 data contract, updated after the phase-two backend merge on 5 December 2026. Maya should be able to ask about the staining once and receive a dated, cited account. The existing records can support the original observation and follow-up through a proposal. To attribute a later invoice or inspection to that concern, HomeTruth needs to remember who reviewed the connection and the evidence for it.
 
 ## Ontology and records
 
@@ -12,10 +12,10 @@ KAN-56 phase 1 design, 5 December 2026. Maya should be able to ask about the sta
 | Task / reminder | A survey follow-up in property_tasks refers to its EvidenceSource through source_model and source_id. Validate the home, task assignment and original passage. Task status records workflow progress. |
 | Quote Request and approval | quote_requests carries task_id, property_id, evidence_source_id, source cycle, current revision and approved revision. Earlier unsent drafts have no independent revision table. |
 | Delivery attempt and contractor reply | quote_dispatches refers to the specific request and sent revision. contractor_quotations identifies the request and dispatch. Preserve the synthetic flag. A proposal supports only proposed work. |
-| Property Concern **(missing)** | Stable identifier scoped to one home. Anchor it to reviewed observation evidence. Its identifier survives corrections. Archiving removes it from active selection without implying the repair succeeded. |
-| Reviewed evidence association **(missing)** | One concern, one versioned source passage and one supported assertion per revision. Multiple sources may concern the same issue. Existing task and quote relations remain authoritative for workflow. |
+| Property Concern (`property_concerns`) | Stable identifier scoped to one home. Anchor it to reviewed observation evidence. Its identifier survives corrections. Archiving removes it from active selection without implying the repair succeeded. |
+| Reviewed evidence association (`concern_associations`, `concern_association_revisions`) | One concern, one versioned source passage and one supported assertion per revision. Multiple sources may concern the same issue. Existing task and quote relations remain authoritative for workflow. |
 
-The Admin map at FE a473655 has Document, Property Document, Evidence Source, Property Fact and Task. Its missing quote nodes should map to the three existing tables above. The two proposed concepts need distinct planned labels until persistence ships. No automatic grouping by address, words or dates.
+The authenticated backend stores the reviewer's decision, checks home and document access and returns a dated account. The migration leaves existing homes with zero inferred links. A reviewer must establish the connection between a concern and the source passage. [Merged API and migration](https://github.com/jasonlryan/HomeTruth-be/pull/45)
 
 ## Association contract
 
@@ -35,6 +35,6 @@ For the KAN-50 example, the survey observed staining on 10 January. Once the inv
 
 ## Implementation gate
 
-First exercise the validator against unknown kinds, empty basis, stale and wrong-home references, disputes and concurrent corrections. Then test the permissioned reader with source loss between retrieval and response. Rehearse Ask with evidence already available and initially absent in an isolated service and browser. Capture actual HTTP responses before applying any migration. Existing service tests and discovery fixtures establish the baseline only.
+The phase-two migration and rollback were rehearsed in isolated MySQL. The real HTTP rehearsal covered competing corrections, disputed reviews, second-owner denial, withdrawal of the invoice while the independent inspection remained readable, and ended home access. The next acceptance gate is a typed question in Ask with held, missing and subsequently withdrawn evidence. [Backend API contract](https://github.com/jasonlryan/HomeTruth-be/blob/d85a19a/docs/property-concern-account.md)
 
 [Discovery evidence](../discovery/kan50/README.md) · [KAN-56](https://jasonryanhello.atlassian.net/browse/KAN-56)

@@ -279,7 +279,7 @@ Data flow: saved survey passage → homeowner draft → approved revision → si
 
 ### Property Concern and reviewed evidence
 
-A **Property Concern** identifies the question about a particular home that the owner wants to follow over time. A **reviewed evidence association** records why a particular version of a source bears on that concern. Both are proposed additions. The account presented in Ask is derived from currently readable evidence.
+A **Property Concern** identifies the question about a particular home that the owner wants to follow over time. A **reviewed evidence association** records why a particular version of a source bears on that concern. The backend stores the concern in `property_concerns`, its current associations in `concern_associations` and their review history in `concern_association_revisions`. The account reader derives each assertion from currently readable evidence.
 
 [Owner account contract, physical mappings and API examples](property-concern-account.md)
 
