@@ -142,7 +142,7 @@ Notes:
 
 ### Property Address
 
-Canonical address and location data for a property.
+Canonical address and location data for a property. See the [address source mapping and sample reconciliation](../research/kan-9-address-sources.md) for the proposed supplier data flow.
 
 Key attributes:
 - `property_id`
