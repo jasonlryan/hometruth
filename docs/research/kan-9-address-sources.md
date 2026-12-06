@@ -34,3 +34,16 @@ Parsed the published AddressBase Premium CSV examples with a CSV reader after re
 The Brighton fixture has 1,000 rows and 999 distinct postcodes. Add explicit synthetic cases for sibling flats, shared delivery, a renamed address, retirement, repeated and out-of-order updates, and two competing applicants. Verify the selected UPRN, object count, address history and absence of new access grants after each step. The published joins above were checked independently of the running application.
 
 Before choosing a production source, confirm Northern Ireland coverage and identifiers, bulk versus lookup rights, caching and permanent retention, subscriber display, partner redistribution, refresh frequency, deletion on termination and price for the intended use. Record dated evidence per supplier. The meeting estimate is unverified. Land Registry title identifiers and evidence of claim authority require separate investigation.
+
+## Synthetic reconciliation results
+
+Run `python3 docs/research/examples/kan9_address_rehearsal.py` from the repository root. The [rehearsal](examples/kan9_address_rehearsal.py) uses temporary in-memory tables and synthetic identifiers. It tests the proposed data flow independently of the application.
+
+| Case | Observed result |
+| --- | --- |
+| Two flats and their building share one delivery point | Postcode lookup returned both dwellings. Supplying the flat selected one. Unknown postcode returned zero. All three lookups created zero grants. |
+| A house is renumbered, followed by a replay and an older update | The current label remained the newest. Earlier labels were retained as revisions. Replaying identical rows added zero revisions. |
+| Two people submit claims against one home | Both pending claims coexisted with zero grants. The subsequent approval in the fixture represents an independent decision. Verification of applicant evidence is outside this model. |
+| A previously claimed house splits into two dwellings | Search returned the two successors. Both succession links survived. The original grant stayed scoped to the original record. |
+
+Backend reference examined at [28d137e](https://github.com/jasonlryan/HomeTruth-be/tree/28d137eeb42f7a756d6eeb2ae26a9636584d4eef). The existing manual property creation transaction grants admin access. The first implementation slice should expose read-only lookup against synthetic supplier records, with tests asserting a stable dwelling ID, safe ambiguity and zero writes to person relationships. A separate verified claim decision must precede any access grant. Applicant evidence policy, production source rights, UK coverage and price remain open.
