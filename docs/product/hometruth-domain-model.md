@@ -174,6 +174,12 @@ Key attributes:
 Notes:
 - The first backend implementation may use `user_properties` because the current system only has authenticated users. The domain concept is broader: property-connected people.
 
+### Property Claim
+
+A signed-in person requests recognition of a particular role at one verified dwelling. The applicant, requested role and target property belong to the claim. Verification evidence identifies its subject, role, dwelling, source and validity. Only the applicant and designated reviewer can see the claim within their respective scopes. A decision records the reviewer, evidence used, outcome, time and reason. An applicant can hold a pending claim while another person holds a compatible role at the same dwelling.
+
+For the synthetic address pilot, an approved tenant claim authorises a narrow read of the claimed property through a dedicated grant. The existing Property Person relationship is consumed by household and document services. Creating an active Property Person would give this pilot a broader access surface than its verified evidence supports. Household membership, personal memory and private documents require their own authority. The decision and grant must commit together, with repeat requests producing the same result. [Claim policy and rehearsal](../research/kan-9-address-sources.md#how-a-resident-claims-a-home)
+
 ### Document
 
 A file or source record available to HomeTruth.
