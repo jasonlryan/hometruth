@@ -252,6 +252,19 @@ Examples:
 - planning permission reference
 - number of bedrooms
 
+### Recording a garage bought separately from a flat
+
+A homeowner can keep a garage purchase with an existing flat's home record. The flat remains the selected Property. A Property Person relationship authorises Maya to edit that record. The garage has its own identity within the record and can have a distinct title reference.
+
+| Statement in the record | What supports it |
+|---|---|
+| Maya reports buying the garage | A purchase entry attributed to Maya, linked to the garage and the flat. It can be saved before the date, title or paperwork is known. |
+| The garage has a particular title reference | A reference attached to the same garage, attributed to its contributor or to an identifiable source. The flat's own title keeps its original identity. |
+| A document relates to this purchase | A link from this purchase to an authorised Property Document in the Vault. Reopening the record preserves the link and checks access again. |
+| A source identifies the purchaser or registered proprietor | An Evidence Source with an attributable passage supporting that specific claim. A purchase receipt can identify a purchaser. A registered proprietor requires evidence that actually names them in that capacity. |
+
+Property Facts carry the assertions and their verification status. The purchase needs a stable identifier so later updates refer to the same acquisition, even when a home has several garages. Adding paperwork preserves the homeowner's original account. Ask retrieves the entries for the selected home, attributes each statement and offers readable supporting paperwork. Recording a purchase creates no sale or transfer instruction.
+
 ### Home handover
 
 A person can record completed work while deciding separately which details a named incoming owner receives. The data model represents these decisions explicitly.
