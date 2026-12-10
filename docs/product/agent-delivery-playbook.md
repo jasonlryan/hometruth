@@ -182,3 +182,11 @@ Do not mark a ticket complete, a PR clear to merge, or a release ready beyond th
 ## Scalable memory architecture
 
 Use the approved [scalable memory architecture](scalable-memory-architecture.md) for person, property and person-at-property memory, authoritative records, permissioned evidence, ODO run state and derived index lifecycle. It distinguishes existing implementation from the target contract. Rehearse the roof and street-leak fixtures and map ontology gaps before migrations. KAN-51 is the first focused implementation workstream for current-source authorisation in selected-home fact/task context.
+
+## Main demo port reservation
+
+Reserve localhost:3000 for the main HomeTruth demo at all times. The public homepage, Maya, Admin and Partner journeys share that origin and login switcher. Launch the frontend and core API only from the permanent demo-main/frontend and demo-main/backend main checkouts. Keep configuration, credentials and dependencies in persistent demo directories. The core API is local port 8360. Preserve the existing investor MySQL and Qdrant volumes.
+
+Feature work belongs in isolated worktrees on other ports. Use separate fixtures and databases for feature writes. Integrate through a reviewed PR, merge to main, then fast-forward the permanent checkout and coordinate a single demo restart. A busy demo port is a reason to stop a preview launch. During presentations leave the running demo in place.
+
+After a planned cutover verify a live homepage answer, Maya's populated Control Centre, Admin's Brighton Data Room, and the Partner programme logins through localhost:3000.
