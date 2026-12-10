@@ -263,7 +263,7 @@ A homeowner can keep a garage purchase with an existing flat's home record. The 
 | A document relates to this purchase | A link from this purchase to an authorised Property Document in the Vault. Reopening the record preserves the link and checks access again. |
 | A source identifies the purchaser or registered proprietor | An Evidence Source with an attributable passage supporting that specific claim. A purchase receipt can identify a purchaser. A registered proprietor requires evidence that actually names them in that capacity. |
 
-Property Facts carry the assertions and their verification status. The purchase needs a stable identifier so later updates refer to the same acquisition, even when a home has several garages. Adding paperwork preserves the homeowner's original account. Ask retrieves the entries for the selected home, attributes each statement and offers readable supporting paperwork. Recording a purchase creates no sale or transfer instruction.
+The database mapping for this flow is Property Purchase (`property_purchases`). Its stable purchase ID ties the reported buyer, purchase date, garage label and optional reported title to one property and reporting user. Later attachments reference a Property Document and an Evidence Source by ID. This keeps the acquisition distinct from property-wide title or sale-intent facts and lets a home have several garages. Adding paperwork preserves the homeowner's original account. Ask retrieves the entries for the selected home, attributes each statement and offers readable supporting paperwork. Recording a purchase creates no sale or transfer instruction.
 
 ### Home handover
 
