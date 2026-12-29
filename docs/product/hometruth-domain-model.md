@@ -326,7 +326,7 @@ The 29 December 2026 migration adds three tables. A recommendation can exist bef
 
 The [action vocabulary](https://github.com/jasonlryan/HomeTruth-be/blob/main/services/actionVocabulary.json) classifies intent. [Versioned rules](https://github.com/jasonlryan/HomeTruth-be/blob/main/services/recommendationRules.json) explain why a suggestion is made. [Journey fixtures](https://github.com/jasonlryan/HomeTruth-be/blob/main/scripts/rehearse-review.js) supply examples independently of both.
 
-The first upload path reviews explicit instructions in searchable PDFs through page 50. Approval creates work only after checking the current source and authority. Sending, spending, booking and disclosure require separate decisions. Earlier tasks retain their original history. KAN-65 owns personal and programme integrations and the remaining story checks. KAN-70 owns the joined Today, Home record and Ask HomeTruth experience.
+The first upload path reviews explicit instructions in searchable PDFs through page 50. Approval creates work only after checking the current source and authority. Sending, spending, booking and disclosure require separate decisions. Earlier tasks retain their original history. [KAN-65 journey evidence](kan65-journeys.md) maps eight additional sources onto the same ledger. Personal choices, saved requests and aggregate reviews stay outside the household task queue. The household check retains its source revision. A private brief has a separate preview and approval for each simulated disclosure. KAN-70 owns the joined Today, Home record and Ask HomeTruth experience.
 
 ### Maintenance Event
 
