@@ -5,6 +5,8 @@
 **Last updated:** 2026-12-29
 **Tracking ticket:** HT-307
 
+[Lifecycle coverage and proposed relationships across the 12 homeowner and partner stories](story-coverage.md)
+
 ## Purpose
 
 HomeTruth should be modelled around **property + people**, not around whichever feature was built first. The backend currently stores users, chats, uploaded documents, settings, budget calculations, and bookmarked listings, but it does not yet have a canonical model for the home itself or the different people connected to that home.

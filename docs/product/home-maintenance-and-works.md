@@ -96,19 +96,12 @@ Use the backend investor-demo fixtures `survey.pdf`, `quote.pdf`, `repair-invoic
 
 ### Delivery sequence
 
-| Jira | Outcome | Inputs |
-| --- | --- | --- |
-| [KAN-62](https://jasonryanhello.atlassian.net/browse/KAN-62) | Map maintenance and works in the domain model, Admin ontology and database atlas | Start here |
-| [KAN-63](https://jasonryanhello.atlassian.net/browse/KAN-63) | Link a repair to its exact survey passage, follow-up and provider | KAN-62 |
-| [KAN-64](https://jasonryanhello.atlassian.net/browse/KAN-64) | Honour the exact evidence selected for a contractor request | KAN-63 |
-| [KAN-65](https://jasonryanhello.atlassian.net/browse/KAN-65) | Capture and review a contractor’s actual quotation and revisions | KAN-64 |
-| [KAN-66](https://jasonryanhello.atlassian.net/browse/KAN-66) | Record quote decisions and authorise a scoped work order | KAN-65 |
-| [KAN-67](https://jasonryanhello.atlassian.net/browse/KAN-67) | Schedule repair visits and follow-up reminders without duplicating service history | KAN-66 |
-| [KAN-68](https://jasonryanhello.atlassian.net/browse/KAN-68) | Record completed work and the limits of each inspection | KAN-66, KAN-67 |
-| [KAN-69](https://jasonryanhello.atlassian.net/browse/KAN-69) | Match invoices, private payment evidence and outstanding balances | KAN-66, KAN-68 |
-| [KAN-70](https://jasonryanhello.atlassian.net/browse/KAN-70) | Unify Today, Home record and Ask around the same repair | KAN-63, KAN-64, KAN-65, KAN-66, KAN-67, KAN-68, KAN-69 |
-| [KAN-71](https://jasonryanhello.atlassian.net/browse/KAN-71) | Turn reviewed repair history into a consented buyer handover | KAN-68, KAN-69, KAN-70 |
-| [KAN-72](https://jasonryanhello.atlassian.net/browse/KAN-72) | Connect authorised contractor messages and replies beyond the simulator | KAN-64, KAN-65, KAN-66, KAN-67 |
-| [KAN-73](https://jasonryanhello.atlassian.net/browse/KAN-73) | Verify the complete Alder Walk repair across roles, sources and devices | KAN-70, KAN-71, KAN-72 |
+[One reusable capability, KAN-61](https://jasonryanhello.atlassian.net/browse/KAN-61), has three active outcomes. Use the rules and reference rehearsal above as the implementation checklist.
 
-Start the owner-recorded rehearsal as soon as KAN-71 is ready. KAN-72 can proceed independently after the request, offer and visit contracts are stable. KAN-73 records the owner track and external sandbox track separately. The external channel and its enablement remain open decisions. Payment processing, marketplace discovery and verification of provider credentials remain outside this extension.
+| Jira | Deliverable | Acceptance gate |
+| --- | --- | --- |
+| [KAN-62](https://jasonryanhello.atlassian.net/browse/KAN-62) | Ontology, database, migrations and Admin mapping | Reconcile the [12-story assessment](story-coverage.md) with a clean install and upgrade. Protect legacy data and show proposed versus installed records. |
+| [KAN-63](https://jasonryanhello.atlassian.net/browse/KAN-63) | Survey, provider, disclosure, quotations, decisions, visits, work, invoice and payment evidence | Persist the owner-recorded and simulated workflow. Verify permissions, corrections, duplicate handling and evidence limits. |
+| [KAN-70](https://jasonryanhello.atlassian.net/browse/KAN-70) | Today, Home record, Ask and buyer handover | Rehearse the complete journey after reload, across roles and devices, including the negative cases above. |
+
+Live contractor transport is deferred until a provider and channel are chosen. Preserve the approval and reconciliation requirements for future sandbox testing. Neither live transport nor moving money is a release condition for the owner-recorded journey.

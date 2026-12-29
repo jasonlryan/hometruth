@@ -70,6 +70,18 @@ or GitHub merges and optimised builds as deployments.
 
 Treat the ticket and linked product document as the contract for a workstream. Read the surrounding completed tickets and relevant implementation before changing code. Do not replace current product boundaries with assumptions from legacy product material.
 
+## Reuse Jira issues before creating new ones
+
+First look for an existing outcome that covers the work. Keep technical steps and checks in that issue. For a genuinely separate deliverable, search HomeTruth Jira with:
+
+```jql
+project = KAN AND labels = "available-for-reuse" AND statusCategory = "To Do" AND assignee IS EMPTY ORDER BY key ASC
+```
+
+Use the lowest available key of the appropriate issue type before creating anything new. Re-read it immediately before use. Confirm its placeholder title, empty description, no parent, no active dependencies, subtasks or intervening work. Do not repurpose an ordinary open ticket. Replace the placeholder with the outcome, scope, exclusions, acceptance and verification. Set the right parent and labels, remove the pool label and verify. Old activity belongs to the previous use. Cite dated revisions for historical evidence.
+
+Keep available issues open and outside active epics. Exclude the pool from delivery counts with `AND (labels IS EMPTY OR labels NOT IN ("available-for-reuse"))`. Record why no suitable existing issue was available if a new one is needed.
+
 ## HT-328 Handoff
 
 HT-328 is the active functional B2B partnership foundation. The authoritative product scope is [B2B2C Partner Programme Scope](b2b2c-partner-programme-scope.md).
