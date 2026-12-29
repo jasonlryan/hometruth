@@ -2,7 +2,7 @@
 
 **Status:** Draft for review
 **Owner:** Product / engineering
-**Last updated:** 2026-05-30
+**Last updated:** 2026-12-29
 **Tracking ticket:** HT-307
 
 ## Purpose
@@ -301,6 +301,14 @@ Data flow: saved survey passage → homeowner draft → approved revision → si
 A **Property Concern** identifies the question about a particular home that the owner wants to follow over time. A **reviewed evidence association** records why a particular version of a source bears on that concern. The backend stores the concern in `property_concerns`, its current associations in `concern_associations` and their review history in `concern_association_revisions`. The account reader derives each assertion from currently readable evidence.
 
 [Owner account contract, physical mappings and API examples](property-concern-account.md)
+
+### Home maintenance and works
+
+[Maintenance and works ontology extension](home-maintenance-and-works.md) · [KAN-61](https://jasonryanhello.atlassian.net/browse/KAN-61)
+
+A Property Concern groups the evidence and follow-ups for a question about one home. A Work Order records the specific terms a person authorised. Quotation decisions, confirmed visits, recorded work, inspection results, invoice balances and buyer disclosures each have their own evidence and authority. Existing item visits remain in service history. A building repair can proceed without an appliance record.
+
+The extension specifies proposed physical changes and the 18 Alder Walk acceptance journey. The owner can record external arrangements without HomeTruth making a commitment on their behalf. Live contractor communication is a separate delivery gate.
 
 ### Maintenance Event
 
