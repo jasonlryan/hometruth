@@ -2,7 +2,7 @@
 
 29 December 2026 · [KAN-62](https://jasonryanhello.atlassian.net/browse/KAN-62) · 12 stories from the product audit. Each story is a coverage check within the existing backlog.
 
-The local MySQL schema at port 3360 had 64 tables including SequelizeMeta and 132 foreign key column references. All 25 backend migration filenames matched the ledger at fbcfe1b. This verifies recorded migration identity only. Workflow behaviour and schema drift require separate checks.
+KAN-62 updated the local investor database on 29 December 2026. The 78 tables include SequelizeMeta, with 26 migrations recorded. The 175 foreign keys cover 259 column pairs. The four extension stories now have storage and await workflow delivery. See [verification](home-maintenance-and-works.md#kan-62-verification).
 
 ## Shared decisions
 
@@ -64,7 +64,7 @@ Resolve model ambiguity and stale manuals in the service. Avoid a separate assis
 
 ### 5. Get work done · Extend
 
-`property_concerns`, `concern_associations`, `property_tasks`, `quote_requests`, `quote_dispatches`, `contractor_quotations`
+`property_concerns`, `concern_associations`, `property_tasks`, `quote_requests`, `quote_dispatches`, `contractor_quotations`, `concern_task_links`, `provider_contacts`, `quote_request_revisions`, `quotation_versions`, `quote_decisions`, `work_orders`
 
 The quote simulator records a request and one synthetic reply. The private passage currently travels with dispatch.
 
@@ -76,7 +76,7 @@ Separate disclosure from the internal evidence link. Pin provider, immutable ter
 
 ### 6. Maintain & repair · Extend
 
-`home_items`, `home_item_evidence`, `property_tasks`, `property_task_status_events`, `concern_association_revisions`
+`home_items`, `home_item_evidence`, `property_tasks`, `property_task_status_events`, `concern_association_revisions`, `work_order_events`, `work_visits`, `work_visit_events`, `work_invoices`, `payment_records`, `payment_allocations`
 
 Item visits use home_items.record.history. Property work can exist without an item. An invoice and a receipt serve different purposes.
 
@@ -112,7 +112,7 @@ Test a structured project brief with scope, priorities, budget visibility and re
 
 ### 9. Look back · Extend
 
-`property_concerns`, `concern_associations`, `concern_association_revisions`, `evidence_sources`, `property_tasks`
+`property_concerns`, `concern_associations`, `concern_association_revisions`, `evidence_sources`, `property_tasks`, `work_evidence_links`
 
 The concern account distinguishes reported work and limited inspection. No single source establishes every stage.
 
@@ -124,7 +124,7 @@ Join order and visit evidence by reviewed revision. Derive the authorised timeli
 
 ### 10. Sell & hand over · Extend
 
-`handover_fields`, `handover_approvals`, `home_handovers`, `handover_offer_fields`, `handover_authorities`
+`handover_fields`, `handover_approvals`, `home_handovers`, `handover_offer_fields`, `handover_authorities`, `handover_field_links`
 
 Field-specific approval, offer, acceptance and withdrawal exist. A survey finding requires its own meaning and limits.
 

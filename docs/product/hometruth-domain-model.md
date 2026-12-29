@@ -310,7 +310,7 @@ A **Property Concern** identifies the question about a particular home that the 
 
 A Property Concern groups the evidence and follow-ups for a question about one home. A Work Order records the specific terms a person authorised. Quotation decisions, confirmed visits, recorded work, inspection results, invoice balances and buyer disclosures each have their own evidence and authority. Existing item visits remain in service history. A building repair can proceed without an appliance record.
 
-The extension specifies proposed physical changes and the 18 Alder Walk acceptance journey. The owner can record external arrangements without HomeTruth making a commitment on their behalf. Live contractor communication is a separate delivery gate.
+KAN-62 migrated the 14 maintenance tables and updated Admin on 29 December 2026. KAN-63 and KAN-70 cover service behaviour and the 18 Alder Walk acceptance journey. The owner can record external arrangements without HomeTruth making a commitment on their behalf. Live contractor communication is a separate delivery gate.
 
 ### Maintenance Event
 
