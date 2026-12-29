@@ -312,6 +312,22 @@ A Property Concern groups the evidence and follow-ups for a question about one h
 
 KAN-62 migrated the 14 maintenance tables and updated Admin on 29 December 2026. KAN-63 and KAN-70 cover service behaviour and the 18 Alder Walk acceptance journey. The owner can record external arrangements without HomeTruth making a commitment on their behalf. Live contractor communication is a separate delivery gate.
 
+### Recommendations and approved actions
+
+[KAN-64](https://jasonryanhello.atlassian.net/browse/KAN-64) · [Review API and fixture contract](https://github.com/jasonlryan/HomeTruth-be/blob/744ad05ec555c03a969546092eef886de47c5fae/docs/recommendation-review.md) · [Shared review UI](https://github.com/jasonlryan/HomeTruth-fe/pull/59)
+
+The 29 December 2026 migration adds three tables. A recommendation can exist before a task or a concern exists. A property task requires a home and its status events require a task, so neither can hold private suggestions awaiting a decision. Fact verification remains separate.
+
+| Concept | Installed representation | Meaning |
+| --- | --- | --- |
+| Recommendation and basis | `recommendations` with scoped owner, source key, revision and JSON basis | Proposed wording, evidence, timing and reason for review |
+| Decision | `recommendation_events` | Attributed revision history, including edits, deferrals, dismissals, disputes and approvals |
+| Action and outcome | `approved_actions` and linked events | One authorised target per approved revision. A household follow-up links to `property_tasks`. Progress alone cannot establish that a concern is resolved. |
+
+The [action vocabulary](https://github.com/jasonlryan/HomeTruth-be/blob/main/services/actionVocabulary.json) classifies intent. [Versioned rules](https://github.com/jasonlryan/HomeTruth-be/blob/main/services/recommendationRules.json) explain why a suggestion is made. [Journey fixtures](https://github.com/jasonlryan/HomeTruth-be/blob/main/scripts/rehearse-review.js) supply examples independently of both.
+
+The first upload path reviews explicit instructions in searchable PDFs through page 50. Approval creates work only after checking the current source and authority. Sending, spending, booking and disclosure require separate decisions. Earlier tasks retain their original history. KAN-65 owns personal and programme integrations and the remaining story checks. KAN-70 owns the joined Today, Home record and Ask HomeTruth experience.
+
 ### Maintenance Event
 
 A completed or planned event in the home's service history.
