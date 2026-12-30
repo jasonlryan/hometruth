@@ -2,7 +2,7 @@
 
 **Status:** Draft for review
 **Owner:** Product / engineering
-**Last updated:** 2026-12-29
+**Last updated:** 2026-12-30
 **Tracking ticket:** HT-307
 
 [Lifecycle coverage and proposed relationships across the 12 homeowner and partner stories](story-coverage.md)
@@ -424,22 +424,22 @@ Key attributes:
 Notes:
 - Hash anchoring can be added later. The core requirement is a repeatable report generated from evidence-backed property data.
 
-### User Profile / Human Blueprint
+### Customer profile
 
-An optional personalisation profile for UX, recommendations, and communication style.
+**Your profile** lets a person describe their priorities and preferences. For example, a preference for short summaries follows the person across homes. It cannot establish the condition of a roof. A profile answer grants neither permission to personalise nor access to a property.
 
-Key attributes:
-- `user_id`
-- `risk_tolerance`
-- `sustainability_priority`
-- `tech_affinity`
-- `communication_tone`
-- `common_concerns`
-- `consent_status`
-- `last_updated`
+| Admin ontology concept | Implemented mapping | Meaning |
+| --- | --- | --- |
+| Customer profile | `user_profiles`, `profile_preferences`, `privacy_settings` | Account-level context, personalisation preferences and privacy controls. The profile groups related records by person. |
+| Profile question | `quiz_questions` | A prompt for one choice, multiple choices, text or a rating. |
+| Profile option | `quiz_options.question_id` | A selectable value for one question. |
+| Profile answer | `quiz_answers.user_id`, `question_id`, optional `option_id`, JSON `answer` | A person's stated response. Multiple selections use one row per option. Text and ratings are stored in arrays. |
 
-Notes:
-- This must be privacy guarded. It should not be sold as raw data or used as the foundation for underwriting decisions without explicit governance.
+The customer controls their answers. The relationship to the profile runs through the user account. There is no direct profile or property foreign key on an answer. Keep explicit answers separate from inferred traits such as risk tolerance. Individual answers stay outside Partner reporting and must not be used for underwriting.
+
+Admin’s **Profile questions completed** counts people who answered every distinct question. Multiple selections count once per question. With no questions the count is zero. Completion does not signal consent.
+
+KAN-72 / HT-373 preserves the legacy `/quiz` route, `/api/quiz` and `/api/quiz-answers` endpoints, database names and reporting keys for compatibility. Use customer profile language in the product.
 
 ## Deferred Entities
 
@@ -473,6 +473,10 @@ erDiagram
   PROPERTY ||--o{ HOMETRUTH_REPORT : snapshots
   PERSON ||--o{ INSIGHT : receives
   PERSON ||--o| USER_PROFILE : may_have
+  PERSON ||--o{ PROFILE_ANSWER : gives
+  PROFILE_QUESTION ||--o{ PROFILE_ANSWER : receives
+  PROFILE_QUESTION ||--o{ PROFILE_OPTION : offers
+  PROFILE_OPTION o|--o{ PROFILE_ANSWER : selected_in
 ```
 
 ## Graph-Ready Design
