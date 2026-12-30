@@ -10,9 +10,45 @@ Start with [KAN-69] and [KAN-79] in parallel. Confirm who controls the existing 
 |---|---|---|---|
 | A · Public website | Week 1–2 | A visitor joins once on mobile and desktop, receives an honest result and can contact support. Approved notice, deletion path, valid TLS, mail and rollback tests. | Restore previous web target if web or mail checks fail. Preserve accepted signups. |
 | B · Private beta | Weeks 3–5 | 10–25 invited households only. Pass [KAN-84] on the intended release after security review, recovery and isolation tests. | Pause invites, disable affected features, contain data incidents under [KAN-15]. |
+| R · Sale Readiness Report | Discovery from A, real files after B | [KAN-95] buyer brief, [KAN-96] owner review and [KAN-97] controlled professional access. | Freeze new orders and expire access on any unsupported claim or unauthorised disclosure. |
 | C · Partner pilot | Week 6 onwards | [KAN-17] records a dated decision per wave, starting with 25 partner invitations and expanding to 50, 100 and up to 500. Reconcile [cohort targets](500-user-cohort-launch-plan.md) against actual use, support load and spend. | Hold expansion on unresolved privacy, safety, measurement or capacity gaps. Disable partner reports if privacy fails. |
 
 These windows assume focused engineering, timely access and parallel review. Re-estimate after discovery. No automatic release on a date. Anonymous Ask needs a separate decision after [KAN-83]. Open registration, payments, new integrations and an investor demo move are outside scope.
+
+## HomeTruth Reports · first paid file
+
+30 December 2026 · Decision proposal for KAN-74. Keep the public waitlist independent. Sell one Sale Readiness Report to an England and Wales conveyancing practice before investing in insurance, mortgage or portfolio products. The professional pays to reduce evidence chasing. The homeowner approves a limited report for a named recipient. A sponsor sees only permitted group results.
+
+| Decision | Owner and dependency | Evidence required | Additional paid cost |
+|---|---|---|---:|
+| R0 · Discover alongside A | Founder and product [KAN-95], with KAN-9 and KAN-27 | Five practice interviews, one synthetic file, current staff minutes and cost, confirmed rights, named budget owner and written willingness to trial £35–£75 per file. Stop at the example if demand is absent. | £400 |
+| R1 · Build in isolation | Product [KAN-96] after R0 | Dated timeline, document index, unresolved questions and conflicts. Distinguish owner statements, quotes, invoices and verified completion. Review, correct and exclude before sharing. Use synthetic fixtures until B passes. | £2,000 |
+| R2 · Paid pilot after B | Release owner and pilot firm [KAN-97] after R1, KAN-82, KAN-84 and signed scope | Named recipient, purpose, selected version, expiring access, withdrawal, audit and recovery tested. Reject wrong property, household, expired and forwarded links. Test ten files against ten comparable earlier matters. No downloads, automated decisions, legal conclusions or billing integration. | £2,400 |
+
+Reuse KAN-50 and KAN-54 for provenance, KAN-55 for selective handover, KAN-56 for source-linked history, KAN-70 for the repair example and KAN-16/78 for deletion and recovery. Confirm current code and open dependencies before relying on them. Map fields to the ontology, storage, service and access rules before building. KAN-90 may add certificates later. KAN-19/48/57 are aggregate reporting work, never permission to read a file. No second charge for shared work.
+
+**Stop or repeat.** Hold release on any unsupported assertion. On exposure, disable sharing, expire links, preserve audit history and invoke KAN-15/16. Require 100% attributable findings, zero unauthorised disclosures, positive repeat contribution and a repeat order. Compare median time chasing evidence, number of enquiries, days to first usable pack and corrections against the baseline. Record revenue collected less per-file review, support, licence and processing costs. At £50 per file and £60 per staff hour, 50 minutes saved covers the buyer’s fee on time alone. Ten orders yield £500 gross. The pilot tests demand and does not recover setup costs.
+
+### Funding choices including R
+
+| Cumulative scope | Paid delivery | Product in-house | Product and operations in-house | Remaining annual plan at paid cost |
+|---|---:|---:|---:|---:|
+| A · Public site | £1,925 | £1,525 | £625 | £150,615 |
+| A + B · Private beta | £16,775 | £11,175 | £7,575 | £135,765 |
+| A + B + R · First paid report pilot | £21,575 | £12,775 | £8,725 | £130,965 |
+| Add C · First sponsor | £28,900 | £18,100 | £13,150 | £123,640 |
+| Add D · First ten providers | £36,800 | £22,000 | £16,150 | £115,740 |
+| Add E · Up to fifty providers | £40,800 | £26,000 | £20,150 | £111,740 |
+
+R adds 64 product hours at £50 on line 1, one operations day at £450 on 1a, £1,000 specialist review on 3 and six hours at £25 on 6. KAN-95 owns eight hours, KAN-96 owns forty and KAN-97 owns the balance. Internal cases assume confirmed capacity. No quotes or cash approvals. R0 may start early, counted once within R. Same beta hosting window assumed. If C is deferred and R needs a further month, add £225 plus extra support, bringing the paid route to at least £21,800. Price external feeds, professional liability cover and extra remediation before contracting. Preserve the £8,000 Gate 2 reserve. No forecast revenue offsets costs.
+
+**Line 3 decision for KAN-69.** A–E leaves £1,500 of £10,000 for governance. R leaves £500. The other £5,000 of governance commitments would leave a £4,500 gap if distinct. Confirm overlap and quotes. If all are needed, seek approval to move £4,500 from the deferred £10,000 bulk licence on 5c to line 3, bringing those envelopes to £5,500 and £14,500 respectively. This would defer the full licence. Spending that extra £5,000 would take total deployment to £45,800, leaving £106,740 including reserve. No transfer assumed in the base case.
+
+The A–E figures elsewhere remain the comparison without Reports. R can run without C, D or E. Keep insurer and lender versions, independent verification at scale, enterprise data feeds, subscription billing and monitoring outside this allowance until separately scoped and approved. Review with KAN-17 before any wider wave.
+
+[KAN-95]: https://jasonryanhello.atlassian.net/browse/KAN-95
+[KAN-96]: https://jasonryanhello.atlassian.net/browse/KAN-96
+[KAN-97]: https://jasonryanhello.atlassian.net/browse/KAN-97
 
 ## Delivery order
 
@@ -35,7 +71,7 @@ These windows assume focused engineering, timely access and parallel review. Re-
 
 For C, use [KAN-18] for cohort gaps, [KAN-48] for action measurement, [KAN-19] for aggregate privacy and [KAN-17] for production configuration and sign-off. Re-test completed [KAN-12] dashboard and [KAN-21] repeat-use tracking. No individual household reporting by default. Keep the [pilot review](pilot-go-no-go-review.md) at no-go until evidence is accepted.
 
-## Launch spending
+## Launch spending without Reports
 
 30 December 2026 · Proposed cash releases against the 10 December use-of-funds plan, revision 10. No spending approved. The calendar windows above describe delivery targets. The months below describe how long the cash covers. Start at zero new purchases with [KAN-69]. Confirm bills, domain access, obligations, cash available and people before commissioning work.
 
@@ -114,7 +150,7 @@ The first ten use £3,000 of the campaign. The 80 product hours and two operatio
 
 Unallocated amounts are portions of the £152,540 working proposal. No cash balance or spend is authorised. For B plus D without the partner pilot, paid delivery totals £24,675. With internal product and paid operations it totals £15,075. Track time even when internally covered. Do not deduct hypothetical revenue.
 
-**Governance decision before D.** Line 3 uses £7,000 for A–C plus £1,500 for professional terms. The original remaining round and governance items total £5,000 against £1,500 left. If distinct, the gap rises from £2,000 to £3,500. [KAN-69] must resolve scope, obtain quotes and propose an explicit transfer or defer work before committing. One option is £2,500 of unused investor materials and £1,000 of unallocated validation. This transfer is not assumed. No release of reserve.
+**Governance decision before D without Reports.** Line 3 uses £7,000 for A–C plus £1,500 for professional terms. The original remaining round and governance items total £5,000 against £1,500 left. If distinct, the gap rises from £2,000 to £3,500. [KAN-69] must resolve scope, obtain quotes and propose an explicit transfer or defer work before committing. One option is £2,500 of unused investor materials and £1,000 of unallocated validation. This transfer is not assumed. No release of reserve.
 
 ### Delivery controls
 
