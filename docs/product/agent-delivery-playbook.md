@@ -5,6 +5,16 @@
 **Last updated:** 2026-08-02
 **Applies to:** HT-328 onward and all subsequent HomeTruth work
 
+## Ontology → database → feature
+
+Every HomeTruth UI capability starts with a connected domain entity and a real data table. Apply this order before coding and again at review.
+
+1. **Ontology.** Record the user outcome, owning person or programme, exact Admin concept IDs, relationship and access boundary in the ticket. Update the domain model and Admin ontology together whenever meaning changes. A planned concept cannot back a live feature.
+2. **Database.** Identify the actual tables, columns, joins, constraints and migration. Verify them on an isolated migrated database. Prove authorised read, write where applicable, reload, missing data and denied access. If the connection is missing, implement and verify it first. Reuse existing storage when it expresses the meaning. Derived values must trace to their source records.
+3. **Feature.** Bind the scoped service, route, response fields, UI entry points and regression tests. Register the binding in the frontend's `scripts/review/contracts.json`. Never use a fixture, hardcoded value, local storage or a client-side permission check as proof of durable state or authority.
+
+Stop before implementing or approving a feature if any link is missing. Include the evidence in the PR. Run `npm run review` in the paired frontend checkout with an isolated migrated test database. Resolve blocking failures before marking ready. Review advisory findings individually. Preserve existing demo data and ports.
+
 ## Purpose
 
 This is the persistent handoff for agents working in the HomeTruth workspace. It records the delivery flow already established here so that a new session can continue without recreating process, branch or review decisions.

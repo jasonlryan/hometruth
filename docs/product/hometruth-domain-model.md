@@ -441,6 +441,27 @@ Admin’s **Profile questions completed** counts people who answered every disti
 
 KAN-72 / HT-373 preserves the legacy `/quiz` route, `/api/quiz` and `/api/quiz-answers` endpoints, database names and reporting keys for compatibility. Use customer profile language in the product.
 
+### Budget calculation, saved note and notification settings
+
+A **Budget calculation** is a person's affordability scenario. All three calculator aliases and the saved viewer use `budget_calculations`. Its `user_id` references `users.id`. Answers, history, estimate and saved state stay with that scenario. The schema has no property key for it. A scenario cannot establish the value of a home or an approved loan.
+
+A **Saved note** belongs to the person through `saved_notes.user_id` and points to the original conversation through `chat_history_id`. Saved notes and saved calculations share an allowance calculated by the backend from the owner's records. The allowance is derived.
+
+**Notification settings** belong to a person through `notification_Settings.user_id`. Preserve that exact table spelling. These choices grant no access to the person's records.
+
+### Additional storage mappings verified for KAN-73
+
+| Concept | Connection and boundary |
+| --- | --- |
+| Article | `articles.created_by` identifies the authoring account. Public visibility depends on publication status. |
+| Bookmarked listing | `bookmarked_listings.user_id` owns a listing snapshot. Its external identifier confers no property access. |
+| Demo property claim | `demo_property_claims` links applicant, reviewer and home. Applying grants no relationship. |
+| Reported purchase | `property_purchases` links the home and reporting account to optional document and evidence records. A report cannot determine title. |
+| Subscription and browser extension status | `subscriptions` and `user_extensions` link to the account via `user_id`. Neither grants property authority. |
+| Waitlist entry | `waitlists` records a visitor's email. No user foreign key exists. Never infer account ownership from an email match. |
+
+The relationship model includes `property_record_audiences` and `legacy_household_access`. Handover operations and policy state support the handover model. Guest claims associate a session with a person through `guest_chat_claims`. The older `user_settings` storage remains separate from current privacy settings. Each of the 80 domain tables has an Admin ontology mapping. The remaining table, `SequelizeMeta`, tracks migrations.
+
 ## Deferred Entities
 
 These concepts are present in the NotebookLM extract and strategy material, but should not drive the first schema implementation.
@@ -473,6 +494,10 @@ erDiagram
   PROPERTY ||--o{ HOMETRUTH_REPORT : snapshots
   PERSON ||--o{ INSIGHT : receives
   PERSON ||--o| USER_PROFILE : may_have
+  PERSON ||--o{ BUDGET_CALCULATION : owns
+  PERSON ||--o{ SAVED_NOTE : saves
+  CHAT_HISTORY ||--o{ SAVED_NOTE : supplies
+  PERSON ||--o{ NOTIFICATION_SETTINGS : controls
   PERSON ||--o{ PROFILE_ANSWER : gives
   PROFILE_QUESTION ||--o{ PROFILE_ANSWER : receives
   PROFILE_QUESTION ||--o{ PROFILE_OPTION : offers
@@ -522,7 +547,7 @@ Schema implications:
 | `documents` and `userDocuments` both exist | Document concepts are duplicated and need rationalising |
 | `bookmarked_listings.property_details` is JSON | External listings are blobs, not normalized property candidates or market data |
 | `chat_history` and `chat_histories` both exist | Old sync behaviour created pluralisation drift |
-| `waitlist` and `waitlists` both exist | More sync drift; reinforces migration discipline |
+| The alignment migration moves `waitlist` to `waitlists` | Use the migrated table for pre-registration interest. Email alone supplies no account authority. |
 | `profile_preferences` and `privacy_settings` exist | Useful, but not connected to a property + people model |
 | `budget_calculations` stores location and affordability | Not tied to a property, buyer journey, or scenario entity |
 
