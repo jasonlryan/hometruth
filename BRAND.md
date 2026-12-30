@@ -1,11 +1,11 @@
 # HomeTruth brand reference
 
-Single source of truth for this site. Aligned with the [hometruth-styleguide](https://github.com/jasonlryan/hometruth-styleguide) repo and the **HomeTruth Development Style Guide 14.08** PDF in that repo.
+Use [the current typography guide](TYPOGRAPHY.md) for the website and documents. The original visual identity PDF is a historical reference for the logo and palette.
 
 ## Typography
 
-- **Font:** Gill Sans (Light 300, Regular 400, Bold 700)
-- **Fallbacks:** `'Gill Sans', 'Gill Sans MT', -apple-system, 'Helvetica Neue', Arial, sans-serif`
+- **Font:** Cabin Regular 400 for titles and sections, Cabin SemiBold 600 for short subheadings. Inter Regular 400 for text and controls, Inter SemiBold 600 for emphasis, selected states and table headers.
+- **Fallbacks:** Arial or system sans-serif. Embed the approved fonts for offline sharing.
 - **Scale (classes in `index.html`):** `.type-hero`, `.type-h1` … `.type-h4`, `.type-body-lg`, `.type-body`, `.type-caption`
 
 ## Colors (CSS variables in `index.html`)

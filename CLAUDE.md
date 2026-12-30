@@ -130,7 +130,7 @@ The UK's £9 trillion residential property market is plagued by:
 **Brand narrative:** "The repository of truth for your home. Your HomeTruth."
 **Values:** Transparency, trust, empowerment, intelligence
 
-**Typography:** Gill Sans (Light 300, Regular 400, Bold 700)
+**Typography:** Cabin Regular 400 for titles and sections, Cabin SemiBold 600 for short subheadings. Inter Regular 400 for text and controls, Inter SemiBold 600 for emphasis, selected states and table headers.
 
 **Colour palette:**
 
