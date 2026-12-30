@@ -85,7 +85,7 @@ Jason also runs **Brilliant Noise** (AI strategy consultancy) — HomeTruth is s
 ### Brand
 - **Tagline:** "Simplify Homeownership. Control Your Property."
 - **Brand narrative:** "The repository of truth for your home. Your HomeTruth."
-- **Font:** Gill Sans (Light 300, Regular 400, Bold 700)
+- **Font:** Cabin Regular 400 for titles and sections, Cabin SemiBold 600 for short subheadings. Inter Regular 400 for text and controls, Inter SemiBold 600 for emphasis, selected states and table headers.
 - **Colours:** Orange `#E8651A` (CTAs) · Cyan `#00B4D8` (accent/links) · Purple `#8B3FA0` (secondary)
 - **Gradient:** Orange → Purple → Cyan, 135deg diagonal
 

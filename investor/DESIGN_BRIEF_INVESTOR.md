@@ -12,7 +12,7 @@ Present HomeTruth as a credible, investable B2B infrastructure company, not a co
 - **Theme:** Light, editorial, high-contrast
 - **Tone:** Confident, precise, low-hype
 - **Brand:** Retain HomeTruth palette (orange/cyan/purple/green) as accents, not as heavy fills
-- **Typography:** Gill Sans family with improved hierarchy and readable line lengths
+- **Typography:** Cabin Regular 400 for titles and sections, Cabin SemiBold 600 for short subheadings. Inter Regular 400 for text and controls, Inter SemiBold 600 for emphasis, selected states and table headers.
 
 ## UX Principles
 - Make scanning effortless: strong section titles, concise subtitles, consistent card rhythm
