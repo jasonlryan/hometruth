@@ -77,6 +77,49 @@ Amounts belong to one lead ticket only. A dash means no extra budget. Estimates 
 - The governance detail exceeds its line by £2,000. Reconcile scope and duplication before commitments. Track the data protection fee once. Confirm outstanding liabilities, VAT treatment, recurring admin, founder expenses and any remediation separately. A cost outside these estimates may still fall due before launch.
 - Use £125 infrastructure and £100 AI per active month for planning. These are within line 5. The range below is a sensitivity check. The original annual cloud and AI allowances must not be added again. Track unbilled orders, invoices and payments separately on [KAN-69]. Roll up each cost once to [KAN-74].
 
+## Contractor network and Professional Centre
+
+STR-004 is the commercial discussion source in the HomeTruth strategy library. It includes the investor case, sponsor and contractor copy, free homeowner boundary and illustrative economics. Do not promise live matching, paid work, verified businesses or partner results before delivery evidence. Never sell a ranking, approval or a household record.
+
+### Sequence alongside the website and beta
+
+1. During A, [KAN-85] interviews ten firms in Brighton and Hove across two trades with household demand. Use [KAN-22] for monitored contact. Do not start the six-month trial clock until a business can use the service. Agree what happens to free enquiries at conversion. No unsolicited launch campaign.
+2. During B, [KAN-86] sets eligibility rules for each trade. Review identity, operator scope, insurance, two references, example evidence, service standards, complaints and appeals. Verify with independent evidence. Resolve terms and retention before collecting sensitive documents. Reuse [KAN-15] and [KAN-16].
+3. Before professional access, [KAN-87] separates business identities and permissions from private homeowner contacts. [KAN-88] implements scoped Admin checks, expiry and suspension. [KAN-89] opens a restricted Professional Centre with Today, own customers, visits and certificate preparation. Preserve homeowner choice and keep the public directory closed.
+4. After B safeguards, [KAN-90] tests one service visit with two businesses and unrelated households. Require deliberate acceptance, correct home, revocation, secure document access, optional reminders and a safe decline path. Reuse [KAN-6], [KAN-30], [KAN-81] and [KAN-82]. Start without quote matching if needed.
+5. After [KAN-84] and the eligibility and complaint tests, [KAN-91] rehearses approved introductions. Start with synthetic proof. Before handling real requests, record named approval, permissions, duty cover, expiry and suspension tests, failure handling and rollback. Use an assisted process with up to three chosen providers. Approve each recipient and payload before sharing. Record real outcomes separately from simulations. Reuse [KAN-5], [KAN-49], [KAN-63] and [KAN-70]. The latter covers rehearsal only.
+6. [KAN-92] decides whether to expand. Require at least two available firms per active trade, 14 of 20 genuine requests answered within two working days, ten evidenced completions, no unresolved safety issues and credible positive contribution after onboarding, vetting, free periods, complaints, support and refunds. Test whether someone will actually pay. Record anonymous counts, reasons for rejection and an owner’s dated decision. Pause on poor coverage, unsafe access or adverse economics.
+7. Only then scope [KAN-93]. Price automated delivery, team accounts, extra enquiries, payments and reviews before implementation. Test subscription against accepted-enquiry fees without charging twice. No paid ranking. Keep Proven disabled pending published eligibility criteria and evidence. Commercial expansion is independent of the sponsor go/no-go in [KAN-17].
+
+### Incremental contractor costs
+
+D covers the first ten businesses. E expands towards fifty only after [KAN-92]. D can run alongside C. These figures assume the existing six operating months and no extra hosting commitments. Reprice additional months, retests, declines and recurring checks. Do not make the public waitlist contingent on contractor delivery.
+
+| Owner | Revision 10 funding line | D | E |
+|---|---|---:|---:|
+| [KAN-85] | 7 recruitment page, 4 recruitment, 6 onboarding | £500 + £300 + £200 | £700 + £800 |
+| [KAN-86] | 3 standards and terms, 4 checks at £50 per business and campaign contingency | £1,500 + £500 | £2,000 + £500 |
+| [KAN-87], [KAN-88], [KAN-89], [KAN-90] | 1 product, 16 hours each at £50 | £3,200 | — |
+| [KAN-91] | 1 product, 16 hours at £50 and 1a operations, 2 days at £450 | £1,700 | — |
+| [KAN-92], [KAN-93] | Founder decision and later scoping only | — | — |
+| **Total** | £7,000 campaign plus £4,900 assisted delivery | **£7,900** | **£4,000** |
+
+The first ten use £3,000 of the campaign. The 80 product hours and two operations days are a feasibility allowance for an assisted workflow. Obtain estimates and narrow scope or stop if evidence controls cannot fit. No full marketplace is costed. Keep the £500 campaign contingency on line 4 and the £8,000 reserve on line 8 separate.
+
+| Delivery assumption | A+B+C | Plus D | Plus D and E | Unallocated after E |
+|---|---:|---:|---:|---:|
+| Paid product and operations | £24,100 | £32,000 | £36,000 | £116,540 |
+| Internal product, paid operations | £16,500 | £20,400 | £24,400 | £128,140 |
+| Internal product and operations | £12,000 | £15,000 | £19,000 | £133,540 |
+
+Unallocated amounts are portions of the £152,540 working proposal. No cash balance or spend is authorised. For B plus D without the partner pilot, paid delivery totals £24,675. With internal product and paid operations it totals £15,075. Track time even when internally covered. Do not deduct hypothetical revenue.
+
+**Governance decision before D.** Line 3 uses £7,000 for A–C plus £1,500 for professional terms. The original remaining round and governance items total £5,000 against £1,500 left. If distinct, the gap rises from £2,000 to £3,500. [KAN-69] must resolve scope, obtain quotes and propose an explicit transfer or defer work before committing. One option is £2,500 of unused investor materials and £1,000 of unallocated validation. This transfer is not assumed. No release of reserve.
+
+### Delivery controls
+
+The Jira review found no reusable placeholder or existing professional network deliverable. Retain the existing maintenance, consent, account, partner and recovery owners. Record ontology, storage and service bindings before implementation. [KAN-63] owner records and simulated dispatch do not confer a professional identity or live messaging capability. Gate professional delivery separately. Roll back by pausing invitations and new matches, revoking affected sessions and preserving service evidence, complaint access and the original homeowner record.
+
 ## Operating budget
 
 Use London Lightsail as a sizing hypothesis. Benchmark document processing, concurrent Ask latency, memory and disk on synthetic loads before committing. A single application server is a failure point. Review resilience and partner requirements before C.
@@ -127,3 +170,17 @@ Jira review on 30 December found no cross-stage epic. [KAN-69] was the only avai
 [KAN-19]: https://jasonryanhello.atlassian.net/browse/KAN-19
 [KAN-12]: https://jasonryanhello.atlassian.net/browse/KAN-12
 [KAN-21]: https://jasonryanhello.atlassian.net/browse/KAN-21
+[KAN-49]: https://jasonryanhello.atlassian.net/browse/KAN-49
+[KAN-5]: https://jasonryanhello.atlassian.net/browse/KAN-5
+[KAN-6]: https://jasonryanhello.atlassian.net/browse/KAN-6
+[KAN-63]: https://jasonryanhello.atlassian.net/browse/KAN-63
+[KAN-70]: https://jasonryanhello.atlassian.net/browse/KAN-70
+[KAN-85]: https://jasonryanhello.atlassian.net/browse/KAN-85
+[KAN-86]: https://jasonryanhello.atlassian.net/browse/KAN-86
+[KAN-87]: https://jasonryanhello.atlassian.net/browse/KAN-87
+[KAN-88]: https://jasonryanhello.atlassian.net/browse/KAN-88
+[KAN-89]: https://jasonryanhello.atlassian.net/browse/KAN-89
+[KAN-90]: https://jasonryanhello.atlassian.net/browse/KAN-90
+[KAN-91]: https://jasonryanhello.atlassian.net/browse/KAN-91
+[KAN-92]: https://jasonryanhello.atlassian.net/browse/KAN-92
+[KAN-93]: https://jasonryanhello.atlassian.net/browse/KAN-93
